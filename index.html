@@ -945,7 +945,7 @@ function show(i,k){
   step=k===undefined?Math.min(1,slides[cur]._max):k;reveal(cur,step);
   $('#bCnt').textContent=(cur+1)+' / '+N;
   $('#bar').style.width=((cur+1)/N*100)+'%';
-  try{history.replaceState(null,'','#'+(cur+1)+location.search.replace(/^$/,''));}catch(e){}
+  try{history.replaceState(null,'',location.pathname+location.search+'#'+(cur+1));}catch(e){}
   renderNotes();
   $$('#idxgrid button').forEach((b,j)=>b.classList.toggle('cur',j===cur));
 }
